@@ -4,12 +4,17 @@ use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
-    return view('welcome');
+    return view(view: 'welcome');
 });
 
-Route::get('/dashboard', function () {
+Route::get(uri:'/create', action: function(){
+    return view('create');
+});
+
+
+Route::get('/dashboard', action: function () {
     return view('dashboard');
-})->middleware(['auth', 'verified'])->name('dashboard');
+})->middleware(middleware: ['auth', 'verified'])->name(name: 'dashboard');
 
 Route::middleware('auth')->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
@@ -18,3 +23,5 @@ Route::middleware('auth')->group(function () {
 });
 
 require __DIR__.'/auth.php';
+
+
