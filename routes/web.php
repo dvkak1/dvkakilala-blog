@@ -11,6 +11,10 @@ Route::get(uri:'/create', action: function(){
     return view('create');
 });
 
+Route::get(uri:'/posts', action: function(){
+    return view('posts');
+});
+
 
 Route::get('/dashboard', action: function () {
     return view('dashboard');
